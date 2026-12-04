@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123541">
+<title>小川大亚湾租房地图</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <span class="brand" aria-hidden="true"></span>
+  <div><h1>小川大亚湾租房地图</h1><p>惠州 · 大亚湾沿海租房</p></div>
+  <span class="budget">¥2,000 / 月</span>
+</header>
+<main>
+  <section class="map-frame" aria-label="小区地图">
+    <div id="map"></div>
+    <div class="tools">
+      <div class="layers" role="group" aria-label="底图"><button id="road" aria-pressed="true">路网</button><button id="sat" aria-pressed="false">卫星</button></div>
+      <button id="fit">⊞ 全部范围</button>
+      <label class="map-toggle"><input id="grey" type="checkbox" checked> 灰色小区</label>
+    </div>
+    <div class="legend"><span class="first">★ 首选</span><span class="sea">● 海景小区</span><span class="muted">● 无海景 / 超预算</span><span class="boundary">虚线范围为大致范围</span></div>
+    <p id="tile-status" role="status" hidden>底图加载失败，请检查网络或切换图层。</p>
+    <section id="detail" aria-labelledby="detail-title" hidden>
+      <button id="close-detail" aria-label="关闭小区详情">×</button>
+      <div id="detail-content"></div>
+    </section>
+  </section>
+  <aside id="choices" aria-labelledby="choices-title">
+    <div class="sheet-head">
+      <div><h2 id="choices-title">我的选择</h2><span id="count" aria-live="polite"></span></div>
+      <button id="collapse" aria-expanded="true" aria-controls="choice-body">收起</button>
+    </div>
+    <div id="choice-body">
+      <div class="filters">
+        <div class="rooms" role="group" aria-label="户型"><button data-rooms="0" aria-pressed="true">全部</button><button data-rooms="2" aria-pressed="false">两房</button><button data-rooms="3" aria-pressed="false">三房</button></div>
+        <label class="sea-filter"><input type="checkbox" id="sea-only"> 只看海景</label>
+        <label class="limit">月租上限 <select id="budget"><option>1000</option><option>1300</option><option>1500</option><option selected>2000</option></select> 元</label>
+      </div>
+      <div class="list-head">房源 <span>价格从低到高</span></div>
+      <div id="list"></div>
+      <p class="notice">价格来自 2026年12月5日 安居客/房天下/58 挂牌，仅供参考，以房东实际报价为准。小红书转租未计入。</p>
+    </div>
+  </aside>
+</main>
+</body>
+</html>
